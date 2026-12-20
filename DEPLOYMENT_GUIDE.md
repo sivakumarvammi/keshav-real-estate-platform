@@ -4,15 +4,14 @@ This guide prepares the current React + TypeScript + Vite application for a **fr
 
 ## Current readiness snapshot
 
-- Local branch: `main`.
+- Local branch: `cloudflare-preview` (merged preview branch with `origin/main` history).
 - `origin`: `https://github.com/sivakumarvammi/keshav-real-estate-platform.git`.
-- At inspection, local `main` was one commit ahead and one behind `origin/main`, and the two root commits had **no common ancestor**. Do not push local `main` directly or force-push.
-- Only `README.md` is committed at the current local `HEAD`; the app and project files are presently untracked, and `README.md` has local edits. Review the Git status before staging.
-- Build output: `dist/`.
-- Current checks passed: `npm run lint`, `npm run typecheck`, `npm run test` (23 tests), and `npm run build`.
-- Direct requests and refreshes succeeded for `/projects`, `/about`, `/gallery`, and `/contact` in the local production preview.
+- Do not push over `main` directly or force-push.
+- Build output: `dist/` (client bundle + SSR-prerendered HTML + `sitemap.xml` + `robots.txt` + `404.html` + `admin-app.html` + `logo.png`).
+- Current checks: `npm run lint`, `npm run typecheck`, `npm run build` (21 prerendered files), and `npm run test` (**44 tests** across `tests/App.test.tsx` and `tests/seo.test.tsx`).
 - The current call target is `tel:9912999060`; the WhatsApp target is `https://wa.me/919912999060` (with a URL-encoded message).
 - Supabase is not configured. The site currently uses frontend/local project data and preview-only admin UI.
+- **Security note:** Admin authentication is still pending. `noindex, nofollow` and `X-Robots-Tag` only discourage search engine indexing; they do **not** protect or authorize access to `/admin/*`. Do not store or expose real customer or business data in admin routes until server-side authentication (e.g., Supabase Auth + RLS or Cloudflare Access) is active.
 
 ## Cloudflare Pages settings
 
@@ -31,11 +30,17 @@ No Workers adapter or server-side runtime is needed for the current static Vite 
 
 Cloudflare Pages has a free plan suitable for static previews, subject to Cloudflare's current usage limits and terms. Confirm the limits in your account before relying on it for ongoing production traffic.
 
-### React Router / SPA fallback
+### Static Prerendering, Routing & 404 Handling
 
-The build currently has `dist/index.html` and does not have a top-level `dist/404.html`. Cloudflare Pages treats this as an SPA and serves the app entry point for client-side routes. **Do not add a catch-all `_redirects` rule** for the current app; it is unnecessary and can conflict with future routing rules. Keep this assumption in mind if a custom top-level `404.html` is added later.
+`npm run build` compiles the client bundle, builds `src/entry-server.tsx` for SSR, and runs `scripts/prerender.mjs` to emit **21 files** in `dist/` (then removes `dist-ssr/`):
 
-Deep-link and refresh verification passed for `/projects`, `/about`, `/gallery`, and `/contact` against the generated production build. `/admin` is not a protected production feature; see the limitations below.
+- **Prerendered public pages (flat `.html`):** `index.html`, `projects.html`, `projects/bharath-future-city.html`, `properties.html` (`noindex, follow`), `about.html`, `gallery.html`, `contact.html`, `privacy-policy.html`, and `terms.html`.
+- **Real HTTP 404 fallback:** `dist/404.html` (`noindex, nofollow`) prevents unknown public URLs from returning soft-404 HTTP 200 responses.
+- **Scoped admin rewrite (no catch-all `/*` rule):** `public/_redirects` maps only `/admin/*  /admin-app.html  200` (pointing outside `/admin/*` to avoid self-matching redirect loops). Static admin routes (`admin/login.html`, `admin/dashboard.html`, etc.) are also emitted as empty `noindex, nofollow` shells with no `og:image` or `twitter:image`.
+- **Headers & `robots.txt`:** `public/_headers` sends `X-Robots-Tag: noindex, nofollow` and `Cache-Control: no-store` for both `/admin/*` and `/admin-app.html`, immutable caching for `/assets/*`, and baseline security headers. `public/robots.txt` omits `Disallow: /admin/` so search crawlers can actually read the `noindex` and `X-Robots-Tag` directives rather than showing *"Indexed, though blocked by robots.txt"*. **Important:** `noindex` is not security or access control — real server-side authentication is still pending.
+- **Trailing-slash check:** Because public routes are flat `.html` files alongside `dist/404.html`, test both `/projects` and `/projects/` on Cloudflare Pages after an approved deploy. Add explicit 301 normalization rules if trailing-slash requests return 404.
+
+`/admin` is not a protected production feature; see the limitations below.
 
 ### Responsive verification
 
@@ -141,7 +146,7 @@ The push above is only a command for you to run after review; it has not been ru
 ## Rollback and common failures
 
 - **Bad Pages deployment:** use the Pages deployment history to roll back to the last known-good deployment. For a code fix, make a reviewed corrective commit/PR; do not force-push.
-- **Nested route returns 404:** confirm there is no top-level `404.html` in the deployed output and no conflicting `_redirects` file; redeploy the `dist` output.
+- **Nested route returns 404:** confirm `dist/projects.html` and `dist/projects/bharath-future-city.html` exist in the build output, and verify whether trailing-slash variants (`/projects/`) need explicit 301 rules on Cloudflare Pages. For dynamic admin routes (e.g., `/admin/projects/:id/edit`), confirm `dist/admin-app.html` and `public/_redirects` (`/admin/*  /admin-app.html  200`) are deployed.
 - **Build cannot find scripts/dependencies:** verify the root directory, committed `package.json` and `package-lock.json`, run `npm ci` locally, then rerun the checks and build.
 - **Unsupported Node/runtime errors:** confirm Pages uses Node 24 through `NODE_VERSION=24` and trigger a fresh build after changing the setting.
 - **Contact link is wrong:** check the public build variables `VITE_BUSINESS_PHONE` and `VITE_WHATSAPP_NUMBER`; Vite values are baked in at build time, so update them and rebuild.

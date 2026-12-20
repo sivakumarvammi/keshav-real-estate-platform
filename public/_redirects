@@ -1,0 +1,4 @@
+# Scoped rewrite for dynamic admin routes (e.g. /admin/projects/:id/edit).
+# Target lives outside /admin/* to avoid self-matching redirect loops.
+# Note: this does NOT secure admin routes; server-side authentication is still required.
+/admin/*  /admin-app.html  200

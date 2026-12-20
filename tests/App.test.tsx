@@ -40,7 +40,7 @@ describe('Keshav Projects public and admin routes', () => {
 
   it('renders the redesigned homepage with one shared public shell', () => {
     renderAt('/')
-    expect(screen.getByRole('heading', { name: /find the right place for your future/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /keshav projects — open plots in hyderabad/i })).toBeInTheDocument()
     expect(document.querySelectorAll('header.site-header')).toHaveLength(1)
     expect(document.querySelectorAll('footer.site-footer')).toHaveLength(1)
     expect(screen.getByRole('heading', { name: /explore our project locations/i })).toBeInTheDocument()

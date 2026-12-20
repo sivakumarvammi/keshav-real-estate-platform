@@ -5,11 +5,10 @@
 ## Repository and Git state
 
 - [x] Inspected the project configuration, application routes/components, data, tests, Supabase client and migration, assets, environment template, and deployment documentation.
-- [x] Current branch: `main`.
+- [x] Current branch: `cloudflare-preview`.
 - [x] Remote `origin`: `https://github.com/sivakumarvammi/keshav-real-estate-platform.git`.
-- [x] `main` is one commit ahead and one behind `origin/main`; the two root histories have no common ancestor. **Do not push local `main` directly or force-push.**
-- [x] At current `HEAD`, only `README.md` is tracked. The app/config/test files are untracked, and `README.md` has local edits. No files were staged or committed during this review.
-- [x] No Git push, force-push, reset, clean, or destructive operation was run.
+- [x] Do not push directly over `main` or force-push.
+- [x] No Git commit, push, force-push, merge, reset, clean, or deployment operation was run during the SEO review and fix pass.
 
 ## Contact information and private-data review
 
@@ -26,12 +25,15 @@
 
 - [x] `npm run lint` — passed.
 - [x] `npm run typecheck` — passed.
-- [x] `npm run test` — passed; 23 tests.
-- [x] `npm run build` — passed.
-- [x] Production output exists at `dist/` and includes `dist/index.html` and assets. There is no top-level `dist/404.html`; Cloudflare Pages' SPA fallback supports React Router paths without a catch-all `_redirects` file.
-- [x] Direct browser navigation and refresh returned HTTP 200 and retained the page for `/projects`, `/about`, `/gallery`, and `/contact`.
+- [x] `npm run build` — passed (client bundle + SSR + **21 prerendered files**, including `sitemap.xml`, `robots.txt`, `404.html`, `admin-app.html`, and `logo.png`).
+- [x] `npm run test` — passed (**44 tests** across `tests/App.test.tsx` and `tests/seo.test.tsx`).
+- [x] Production output includes flat prerendered HTML files for public routes, `dist/404.html` (`noindex, nofollow`) for genuine HTTP 404s, `dist/admin-app.html` outside `/admin/*` targeted by `public/_redirects` (`/admin/*  /admin-app.html  200`), and `public/_headers` setting `X-Robots-Tag: noindex, nofollow` + `Cache-Control: no-store` on `/admin/*` and `/admin-app.html`.
+- [x] `public/robots.txt` allows crawling so search engines can observe `noindex, nofollow` and `X-Robots-Tag` on `/admin/*`. **Note:** `noindex` does **not** protect or authorize access to admin routes; server-side authentication is still pending.
+- [x] `public/logo.png` (`512×512` PNG) is present and referenced by `Organization.logo` JSON-LD.
+- [x] Contact enquiry form initializes empty for SSR hydration safety and synchronizes `?project=<slug>` after hydration in `useEffect`.
 - [x] The contact form's automated test verifies it shows “Online enquiry is not configured yet” and does not report a successful submission when Supabase is absent. No live enquiry was submitted during this review.
-- [x] `/admin/login` now says “Owner sign-in unavailable,” explains it does not accept or verify credentials, and has no email/password inputs. The dashboard displays “Preview · Authentication not connected.”
+- [x] `/admin/login` says “Owner sign-in unavailable,” explains it does not accept or verify credentials, and has no email/password inputs. The dashboard displays “Preview · Authentication not connected.” No fake authentication or client-side-only access control has been introduced.
+- [ ] Verify both non-trailing-slash (`/projects`) and trailing-slash (`/projects/`) URLs on a real Cloudflare Pages preview deploy before production cutover.
 
 ## Preview limitations — do not present as production features
 
