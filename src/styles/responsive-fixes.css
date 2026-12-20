@@ -284,3 +284,259 @@
     overflow-wrap: anywhere;
   }
 }
+
+/* Breadcrumbs */
+.breadcrumb-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.breadcrumb-item {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+}
+
+.breadcrumb-light {
+  color: #e1e8ed;
+}
+
+.breadcrumb-light a:hover {
+  text-decoration: underline;
+}
+
+.breadcrumb-dark {
+  margin-bottom: .75rem;
+  color: var(--text-secondary);
+}
+
+.breadcrumb-dark a {
+  color: var(--green-800);
+  font-weight: 600;
+}
+
+.breadcrumb-dark a:hover {
+  text-decoration: underline;
+}
+
+/* Simple pages (privacy, terms, 404) */
+.simple-page {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 3.5rem var(--content-gutter) 4.5rem;
+}
+
+.simple-page-heading h1 {
+  margin: .5rem 0 1rem;
+  color: var(--navy-950);
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.1;
+}
+
+.simple-content {
+  max-width: 48rem;
+  color: var(--text-secondary);
+  line-height: 1.75;
+}
+
+/* Inline text links & disclaimers */
+.inline-text-link {
+  color: var(--green-800);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.inline-text-link:hover {
+  color: var(--green-700);
+}
+
+.independence-note,
+.project-location-note {
+  margin-top: .75rem;
+  font-size: .875rem;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+/* Homepage SEO overview band */
+.home-seo-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+  gap: 2rem;
+  align-items: start;
+  padding-top: 1rem;
+}
+
+.home-seo-overview h2 {
+  margin: .5rem 0 .85rem;
+  color: var(--navy-950);
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  line-height: 1.18;
+}
+
+.home-seo-overview p {
+  color: var(--text-secondary);
+  line-height: 1.75;
+}
+
+.home-overview-cards {
+  display: grid;
+  gap: 1rem;
+}
+
+.home-overview-cards article {
+  padding: 1.25rem;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-card);
+  background: #fff;
+}
+
+.home-overview-cards h3 {
+  margin: 0 0 .35rem;
+  color: var(--navy-950);
+  font-size: 1.1rem;
+}
+
+.home-overview-cards p {
+  margin: 0 0 .5rem;
+  font-size: .92rem;
+}
+
+/* Project detail SEO sections */
+.project-info-card {
+  margin: 1.5rem 0;
+  padding: 1.15rem 1.25rem;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-card);
+  background: #fff;
+}
+
+.project-info-card h3 {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  margin: 0 0 .5rem;
+  color: var(--navy-950);
+  font-size: 1.15rem;
+}
+
+.project-info-card h3 svg {
+  color: var(--green-800);
+}
+
+.project-info-card p {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.heading-icon {
+  display: inline;
+  margin-right: .4rem;
+  vertical-align: -3px;
+  color: var(--green-800);
+}
+
+.project-checklist {
+  display: grid;
+  gap: .55rem;
+  margin: .75rem 0 2rem;
+  padding-left: 1.25rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.section-subhead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .75rem;
+  margin-top: 2rem;
+}
+
+.project-faq-list {
+  display: grid;
+  gap: .65rem;
+  margin-top: .85rem;
+}
+
+.project-faq-list details {
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  padding: .85rem 1rem;
+}
+
+.project-faq-list summary {
+  cursor: pointer;
+  color: var(--navy-950);
+  font-weight: 700;
+}
+
+.project-faq-list details p {
+  margin: .6rem 0 0;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+/* Gallery lightbox overlay fix */
+.lightbox {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background: #071222e8;
+}
+
+.lightbox figure {
+  margin: 0;
+}
+
+.lightbox figcaption {
+  margin-top: .65rem;
+  color: #edf1f4;
+  text-align: center;
+  font-size: .9rem;
+}
+
+.lightbox-close {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ffffff66;
+  border-radius: 50%;
+  color: #fff;
+  background: #10233fcc;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.lightbox-close:hover {
+  background: #1d3c68;
+}
+
+@media (max-width: 900px) {
+  .home-seo-overview {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .simple-page {
+    padding: 2.5rem 1.25rem 3.5rem;
+  }
+}

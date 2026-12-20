@@ -58,8 +58,8 @@ export function Footer() {
           <Link className="brand footer-brand" to="/"><span className="brand-mark">KP</span><span><strong>{businessConfig.name}</strong><small>{businessConfig.location}</small></span></Link>
           <p>Project guidance for customers exploring open plot opportunities in Hyderabad. Information is presented only with appropriate verification.</p>
         </div>
-        <div><strong>Explore</strong><Link to="/">Home</Link><Link to="/projects">Projects</Link><Link to="/properties">Properties</Link><Link to="/about">About us</Link><Link to="/gallery">Gallery</Link></div>
-        <div><strong>Services</strong><Link to="/projects">Own projects</Link><Link to="/projects">Brokerage projects</Link><Link to="/properties">Property enquiries</Link><Link to="/contact">Site visits</Link></div>
+        <div><strong>Explore</strong><Link to="/">Home</Link><Link to="/projects">Projects</Link><Link to="/projects/bharath-future-city">Bharath Future City</Link><Link to="/properties">Properties</Link><Link to="/about">About us</Link><Link to="/gallery">Gallery</Link></div>
+        <div><strong>Enquiries</strong><Link to="/contact">Contact &amp; site visits</Link><Link to="/projects/bharath-future-city">Kadthal – Maisigandi plots</Link><Link to="/gallery">Project photographs</Link><Link to="/about">How we work</Link></div>
         <div className="footer-contact"><strong>Contact Keshav Projects</strong><a href={phoneHref()}><Phone size={15} />{businessConfig.phone}</a><a href={whatsappHref('Hello, I would like to know about Keshav Projects')} target="_blank" rel="noreferrer"><MessageCircle size={15} />WhatsApp us</a><span>Hyderabad, Telangana</span><Link to="/privacy-policy">Privacy policy</Link><Link to="/terms">Terms</Link></div>
       </div>
       <div className="copyright">© {new Date().getFullYear()} {businessConfig.name}. All rights reserved.</div>
